@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thank You | Umar Coaching</title>
+    <style>
+        :root {
+            --bg: #f8f5ff;
+            --surface: #ffffff;
+            --text: #1f1a2f;
+            --muted: #5b537a;
+            --primary: #9847ff;
+            --primary-dark: #662fff;
+            --accent: #ff7f3f;
+            --shadow: 0 28px 60px rgba(152, 71, 255, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, sans-serif;
+            background: radial-gradient(circle at top left, rgba(152, 71, 255, 0.14), transparent 35%),
+                linear-gradient(180deg, #fff 0%, #f8f5ff 100%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .container {
+            width: min(700px, calc(100% - 2rem));
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .checkmark-container {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .checkmark {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9847ff, #ff7f3f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(152, 71, 255, 0.25);
+            animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .checkmark svg {
+            width: 70px;
+            height: 70px;
+            stroke: white;
+            stroke-width: 3;
+            fill: none;
+            animation: drawCheck 0.8s ease-out 0.3s forwards;
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0) rotate(-45deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.15) rotate(10deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes drawCheck {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        h1 {
+            margin: 2rem 0 1rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.1;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--muted);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .email-box {
+            background: var(--surface);
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .email-box p {
+            margin: 0 0 1rem;
+            color: var(--muted);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .email-highlight {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+            word-break: break-all;
+        }
+
+        .pulse-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            margin-left: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+
+        .next-steps {
+            margin: 2rem 0;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .step {
+            padding: 1.5rem;
+            background: rgba(152, 71, 255, 0.08);
+            border-radius: 16px;
+            border: 1px solid rgba(152, 71, 255, 0.15);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 0.75rem;
+        }
+
+        .step h3 {
+            margin: 0.75rem 0 0.5rem;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .step p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .cta-section {
+            margin-top: 2.5rem;
+            animation: fadeInUp 0.8s ease-out 1s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: 999px;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 18px 35px rgba(152, 71, 255, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 24px 45px rgba(152, 71, 255, 0.3);
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .checkmark {
+                width: 100px;
+                height: 100px;
+            }
+
+            .checkmark svg {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="checkmark-container">
+            <div class="checkmark">
+                <svg viewBox="0 0 52 52">
+                    <polyline points="13 27 23 37 39 13"></polyline>
+                </svg>
+            </div>
+        </div>
+
+        <h1>Thank You!</h1>
+        
+        <p class="subtitle">
+            Your strategy call request has been received. Umar is excited to connect with you and help unlock your next level of growth.
+        </p>
+
+        <div class="email-box">
+            <p>📧 Check Your Email</p>
+            <div class="email-highlight">
+                Confirmation incoming
+                <span class="pulse-dot"></span>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.85rem;">
+                A detailed confirmation with calendar link and onboarding details will arrive shortly.
+            </p>
+        </div>
+
+        <div class="next-steps">
+            <h3 style="color: var(--text); margin-bottom: 1rem;">What happens next?</h3>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Confirmation Email</h3>
+                    <p>Receive your booking confirmation and calendar link</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Schedule Your Call</h3>
+                    <p>Pick a time that works best for your strategy session</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Discovery Call</h3>
+                    <p>Connect with Umar to align on your coaching goals</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Start Your Journey</h3>
+                    <p>Begin your transformation with a tailored coaching plan</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <p style="color: var(--muted); margin-bottom: 1.5rem;">
+                Questions? Reach out anytime.
+            </p>
+            <a href="mailto:umar@digitalcoach.com" class="btn">Contact Support</a>
+        </div>
+    </div>
+
+    <script>
+        // Confetti animation on load
+        function createConfetti() {
+            const colors = ['#9847ff', '#ff7f3f', '#7b4dff', '#ff9e3b'];
+            const confettiCount = 50;
+
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (2 + Math.random() * 1) + 's';
+                confetti.style.animationDelay = Math.random() * 0.3 + 's';
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3500);
+            }
+        }
+
+        // Trigger confetti on page load
+        window.addEventListener('load', () => {
+            setTimeout(createConfetti, 300);
+        });
+
+        // Optional: Trigger confetti on page visibility
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                setTimeout(createConfetti, 300);
+            }
+        });
+    </script>
+</body>
+</html>
